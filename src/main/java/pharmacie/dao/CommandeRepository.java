@@ -7,7 +7,6 @@ import org.springframework.data.jpa.repository.Query;
 
 import pharmacie.entity.Commande;
 
-// This will be AUTO IMPLEMENTED by Spring into a Bean called CommandeRepository
 
 public interface CommandeRepository extends JpaRepository<Commande, Integer> {
 

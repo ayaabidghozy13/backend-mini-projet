@@ -22,12 +22,12 @@ public class CorsConfig implements WebMvcConfigurer {
      */
     @Override
     public void addCorsMappings(@NonNull CorsRegistry registry) {
-        registry.addMapping("/**") // Tous les endpoints
-                .allowedOriginPatterns("*") // Toutes les origines (avec credentials possible)
-                .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD") // Toutes les méthodes HTTP
-                .allowedHeaders("*") // Tous les headers
-                .allowCredentials(true) // Autoriser les cookies/credentials
-                .maxAge(3600); // Cache de la réponse preflight pendant 1 heure
+        registry.addMapping("/**")
+                .allowedOriginPatterns("*")
+                .allowedMethods("GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS", "HEAD")
+                .allowedHeaders("*")
+                .allowCredentials(true)
+                .maxAge(3600);
     }
 
     /**
@@ -38,17 +38,9 @@ public class CorsConfig implements WebMvcConfigurer {
     public CorsFilter corsFilter() {
         UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
         CorsConfiguration config = new CorsConfiguration();
-
-        // Autoriser les credentials (cookies, authorization headers)
         config.setAllowCredentials(true);
-
-        // Autoriser toutes les origines avec pattern
         config.addAllowedOriginPattern("*");
-
-        // Autoriser tous les headers
         config.addAllowedHeader("*");
-
-        // Autoriser toutes les méthodes HTTP
         config.addAllowedMethod("GET");
         config.addAllowedMethod("POST");
         config.addAllowedMethod("PUT");
@@ -56,16 +48,9 @@ public class CorsConfig implements WebMvcConfigurer {
         config.addAllowedMethod("DELETE");
         config.addAllowedMethod("OPTIONS");
         config.addAllowedMethod("HEAD");
-
-        // Exposer tous les headers dans la réponse
         config.addExposedHeader("*");
-
-        // Cache de la réponse preflight
         config.setMaxAge(3600L);
-
-        // Appliquer cette configuration à tous les endpoints
         source.registerCorsConfiguration("/**", config);
-
         return new CorsFilter(source);
     }
 }

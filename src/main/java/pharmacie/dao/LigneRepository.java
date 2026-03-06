@@ -1,18 +1,10 @@
 package pharmacie.dao;
-
 import java.util.Optional;
-
 import org.springframework.data.jpa.repository.JpaRepository;
-
 import pharmacie.entity.Commande;
 import pharmacie.entity.Ligne;
 import pharmacie.entity.Medicament;
-
 import java.util.List;
-
-
-// This will be AUTO IMPLEMENTED by Spring into a Bean called LigneRepository
-
 public interface LigneRepository extends JpaRepository<Ligne, Integer> {
     List<Ligne> findByCommande(Commande commande);
     List<Ligne> findByMedicamentReference(Integer reference);

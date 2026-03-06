@@ -6,9 +6,8 @@ import jakarta.validation.constraints.Size;
 
 import lombok.Data;
 
-@Embeddable // Ne donne pas lieu à une table relationnelle séparée
-//@Emmbedded dans Dispensaire et Commande
-@Data //Lombok, @Getter @Setter @NoArgsConstructor  @RequiredArgsConstructor @ToString
+@Embeddable
+@Data
 public class AdressePostale {
 	@Size(max = 60)
 	@Column(length = 60)

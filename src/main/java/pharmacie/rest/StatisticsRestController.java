@@ -15,8 +15,6 @@ import pharmacie.dao.UnitesParMedicament;
 @RequestMapping(path = "/api/stats")
 public class StatisticsRestController {
     private final MedicamentRepository dao;
-
-    // Injection de dépendance (@Autowired)
     StatisticsRestController(MedicamentRepository dao) {
         this.dao = dao;
     }

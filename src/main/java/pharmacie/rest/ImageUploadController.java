@@ -26,7 +26,6 @@ public class ImageUploadController {
 
     private final MedicamentRepository medicamentRepository;
 
-    // Chemin vers le répertoire static/images
     private static final String UPLOAD_DIR = "/tmp/images/";
 
     @Autowired
@@ -48,7 +47,6 @@ public class ImageUploadController {
         Map<String, Object> response = new HashMap<>();
 
         try {
-            // Vérifier que le fichier n'est pas vide
             if (file.isEmpty()) {
                 log.warn("Tentative d'upload d'un fichier vide pour le médicament {}", reference);
                 response.put("success", false);
@@ -56,7 +54,6 @@ public class ImageUploadController {
                 return ResponseEntity.badRequest().body(response);
             }
 
-            // Vérifier que le médicament existe
             Medicament medicament = medicamentRepository.findById(reference).orElse(null);
             if (medicament == null) {
                 log.warn("Médicament avec référence {} introuvable", reference);
@@ -65,7 +62,7 @@ public class ImageUploadController {
                 return ResponseEntity.status(HttpStatus.NOT_FOUND).body(response);
             }
 
-            // Vérifier le type de fichier
+
             String contentType = file.getContentType();
             if (contentType == null || !contentType.startsWith("image/")) {
                 log.warn("Type de fichier non supporté: {}", contentType);
@@ -74,14 +71,13 @@ public class ImageUploadController {
                 return ResponseEntity.badRequest().body(response);
             }
 
-            // Créer le répertoire s'il n'existe pas
+
             Path uploadPath = Paths.get(UPLOAD_DIR);
             if (!Files.exists(uploadPath)) {
                 Files.createDirectories(uploadPath);
                 log.info("Répertoire d'upload créé: {}", UPLOAD_DIR);
             }
 
-            // Générer un nom de fichier unique
             String originalFilename = file.getOriginalFilename();
             String fileExtension = "";
             if (originalFilename != null && originalFilename.contains(".")) {
@@ -89,18 +85,15 @@ public class ImageUploadController {
             }
             String uniqueFilename = "med_" + reference + "_" + UUID.randomUUID().toString() + fileExtension;
 
-            // Sauvegarder le fichier
             Path filePath = uploadPath.resolve(uniqueFilename);
             Files.copy(file.getInputStream(), filePath, StandardCopyOption.REPLACE_EXISTING);
             log.info("Image sauvegardée: {} pour le médicament {}", uniqueFilename, reference);
 
-            // Mettre à jour l'URL de l'image dans la base de données
             String imageUrl = "/images/" + uniqueFilename;
             medicament.setImageURL(imageUrl);
             medicamentRepository.save(medicament);
             log.info("URL de l'image mise à jour pour le médicament {}: {}", reference, imageUrl);
 
-            // Réponse de succès
             response.put("success", true);
             response.put("message", "Image uploadée avec succès");
             response.put("imageUrl", imageUrl);

@@ -1,8 +1,6 @@
 package pharmacie.rest;
-
 import java.util.ArrayList;
 import java.util.List;
-
 import org.modelmapper.ModelMapper;
 import org.springframework.http.ResponseEntity;
 import org.springframework.lang.NonNull;
@@ -13,7 +11,6 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
-
 import lombok.extern.slf4j.Slf4j;
 import pharmacie.dto.CommandeDTO;
 import pharmacie.dto.EnTeteCommandeDTO;
@@ -22,13 +19,11 @@ import pharmacie.entity.Commande;
 import pharmacie.service.CommandeService;
 
 @Slf4j
-@RestController // Cette classe est un contrôleur REST
-@RequestMapping(path = "/api/services/commandes") // chemin d'accès
+@RestController
+@RequestMapping(path = "/api/services/commandes")
 public class CommandeController {
 	private final CommandeService commandeService;
 	private final ModelMapper mapper;
-
-    // Injection de dépendance (@Autowired)
 	public CommandeController(CommandeService commandeService, ModelMapper mapper) {
 		this.commandeService = commandeService;
 		this.mapper = mapper;
@@ -61,7 +56,6 @@ public class CommandeController {
     public ResponseEntity<Void>  supprimerLigne(@PathVariable Integer idLigne) {
         log.info("Contrôleur : supprimerLigne {}", idLigne);
         commandeService.supprimerLigne(idLigne);
-        // Renvoie : 204 - No Content
         return ResponseEntity.noContent().build();
     }
 
@@ -81,9 +75,6 @@ public class CommandeController {
         for (Commande commande : commandes) {
             result.add(mapper.map(commande, EnTeteCommandeDTO.class));
         }
-        // Ca peut s'écrire en une ligne avec une expression lambda
-        // List<EnTeteCommandeDTO> result = commandes.stream().map(commande -> mapper.map(commande, EnTeteCommandeDTO.class)).collect(Collectors.toList());
-
         return  ResponseEntity.ok(result);
     }
 }

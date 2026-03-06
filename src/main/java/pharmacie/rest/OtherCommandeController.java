@@ -21,19 +21,14 @@ import pharmacie.entity.Commande;
 import pharmacie.entity.Ligne;
 import pharmacie.service.CommandeService;
 
-@RestController // Cette classe est un contrôleur REST
-@RequestMapping(path = "/api/examples") // chemin d'accès
+@RestController
+@RequestMapping(path = "/api/examples")
 public class OtherCommandeController {
-
 	private final CommandeService commandeService;
-
 	private final CommandeRepository commandeDao;
-
     private final RepositoryEntityLinks entityLinks;
-
     private final DefaultFormattingConversionService conversionService;
 
-    // Injection de dépendance (@Autowired)
 	public OtherCommandeController(CommandeService commandeService, CommandeRepository commandeDao, RepositoryEntityLinks entityLinks, DefaultFormattingConversionService conversionService) {
 		this.commandeService = commandeService;
 		this.commandeDao = commandeDao;

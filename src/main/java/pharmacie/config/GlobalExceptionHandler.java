@@ -26,15 +26,12 @@ public class GlobalExceptionHandler {
 
     @ExceptionHandler(ConstraintViolationException.class)
     public ResponseEntity<Object> handleConstraintViolationException(ConstraintViolationException ex) {
-        // Collect the error messages of all violations
         String errorMessage = ex.getConstraintViolations().stream()
                 .map(violation -> violation.getPropertyPath() + ": " + violation.getMessage())
                 .collect(Collectors.joining(", "));
 
-        // Construct a custom response body or use a predefined one
         ApiError apiError = new ApiError(HttpStatus.BAD_REQUEST, "Validation error: " + errorMessage, errorMessage);
 
-        // Return a ResponseEntity containing the custom response body and HTTP status
         return new ResponseEntity<>(apiError, HttpStatus.BAD_REQUEST);
     }
 
@@ -49,62 +46,50 @@ public class GlobalExceptionHandler {
     public ResponseEntity<Object> handleDataIntegrityViolationException(DataIntegrityViolationException ex) {
         String specificMessage = ex.getMostSpecificCause().getMessage();
 
-        // Construct a custom response body with the detailed message
         ApiError apiError = new ApiError(
                 HttpStatus.CONFLICT,
                 "Data integrity violation",
                 "The operation could not be completed due to a data integrity violation: " + specificMessage);
-
-        // Return a ResponseEntity containing the custom response body and HTTP status
         return new ResponseEntity<>(apiError, HttpStatus.CONFLICT);
     }
 
     @ExceptionHandler(NoSuchElementException.class)
     public ResponseEntity<Object> handleNoSuchElementException(NoSuchElementException ex) {
-        // Construct a custom response body with a not found message
         ApiError apiError = new ApiError(
                 HttpStatus.NOT_FOUND,
                 "Resource not found",
                 ex.getMessage());
 
 
-        // Return a ResponseEntity containing the custom response body and HTTP status
         return new ResponseEntity<>(apiError, HttpStatus.NOT_FOUND);
     }
 
     @ExceptionHandler(IllegalStateException.class)
 public ResponseEntity<Object> handleIllegalStateException(IllegalStateException ex) {
-    // Construct a custom response body with an illegal state message
     ApiError apiError = new ApiError(
             HttpStatus.BAD_REQUEST,
             "Illegal state error",
             ex.getMessage());
 
-    // Return a ResponseEntity containing the custom response body and HTTP status
     return new ResponseEntity<>(apiError, HttpStatus.BAD_REQUEST);
 }
 
     @ExceptionHandler(IllegalArgumentException.class)
     public ResponseEntity<Object> handleIllegalArgumentException(IllegalArgumentException ex) {
-        // Construct a custom response body with an illegal argument message
         ApiError apiError = new ApiError(
                 HttpStatus.BAD_REQUEST,
                 "Illegal argument error",
                 ex.getMessage());
 
-        // Return a ResponseEntity containing the custom response body and HTTP status
         return new ResponseEntity<>(apiError, HttpStatus.BAD_REQUEST);
     }
 
     @ExceptionHandler(Exception.class)
     public ResponseEntity<Object> handleException(Exception ex) {
-        // Construct a custom response body with a general error message
         ApiError apiError = new ApiError(
                 HttpStatus.INTERNAL_SERVER_ERROR,
                 "Internal server error",
                 ex.getMessage());
-
-        // Return a ResponseEntity containing the custom response body and HTTP status
         return new ResponseEntity<>(apiError, HttpStatus.INTERNAL_SERVER_ERROR);
     }
 }

@@ -7,8 +7,6 @@ import org.springframework.data.jpa.repository.Query;
 
 import pharmacie.entity.Medicament;
 
-// Cette interface sera auto-implémentée par Spring
-
 public interface MedicamentRepository extends JpaRepository<Medicament, Integer> {
     /**
      * Calcule le nombre d'unités vendues pour chaque médicament d'une catégorie donnée.
@@ -59,7 +57,6 @@ public interface MedicamentRepository extends JpaRepository<Medicament, Integer>
         GROUP BY m.nom
     """)
     List<Object> medicamentsCommandesPourV2(Integer codeCategorie);
-
 
 
     @Query("""

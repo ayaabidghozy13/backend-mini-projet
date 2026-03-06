@@ -15,7 +15,7 @@ public class Ligne {
 	@GeneratedValue(strategy = GenerationType.IDENTITY)
 	@Basic(optional = false)
 	@Column(nullable = false)
-	@Setter(AccessLevel.NONE) // la clé est auto-générée par la BD, On ne veut pas de "setter"
+	@Setter(AccessLevel.NONE)
 	private Integer id;
 
 	@JoinColumn(nullable = false)

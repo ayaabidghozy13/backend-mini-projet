@@ -18,13 +18,12 @@ import pharmacie.entity.Categorie;
 import pharmacie.entity.Medicament;
 import pharmacie.exceptions.DuplicateException;
 
-@RestController // Cette classe est un contrôleur REST
-@RequestMapping(path = "/api/simple") // chemin d'accès
-@Slf4j // Logger
+@RestController
+@RequestMapping(path = "/api/simple")
+@Slf4j
 public class SimpleRestController {
     private final CategorieRepository categorieDao;
 
-    // Injection de dépendance (@Autowired)
     SimpleRestController(CategorieRepository categorieDao) {
         this.categorieDao = categorieDao;
     }
